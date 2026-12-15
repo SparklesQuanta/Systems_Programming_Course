@@ -1,1 +1,1 @@
-Repository for Laboratory Work No.3
+Repository for Laboratory Works
