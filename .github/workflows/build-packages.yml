@@ -8,7 +8,43 @@ on:
   workflow_dispatch:
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check syntax
+        run: bash -n count_files.sh
+
+      - name: Run ShellCheck
+        run: shellcheck -S warning -e SC1090 count_files.sh
+
+      - name: Functional tests
+        run: |
+          mkdir -p testdir/sub
+          touch testdir/a.conf testdir/b.txt testdir/sub/c.conf
+          ln -s a.conf testdir/link.conf
+
+          echo "Test 1: all files (symlink must be ignored)"
+          out=$(bash count_files.sh testdir)
+          echo "$out"
+          echo "$out" | grep -q "File count: 3"
+
+          echo "Test 2: extension filter"
+          out=$(bash count_files.sh testdir conf)
+          echo "$out"
+          echo "$out" | grep -q "File count: 2"
+
+          echo "Test 3: missing directory"
+          if bash count_files.sh /nonexistent; then
+            echo "FAIL: expected non-zero exit code"
+            exit 1
+          fi
+
+          echo "All tests passed"
+
   build-rpm:
+    needs: test
     runs-on: ubuntu-latest
     container: fedora:latest
     steps:
@@ -45,6 +81,7 @@ jobs:
           path: ~/rpmbuild/RPMS/noarch/*.rpm
 
   build-deb:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
