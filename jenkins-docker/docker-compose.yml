@@ -19,6 +19,7 @@ services:
     environment:
       - JENKINS_URL=http://jenkins-master:8080
       - JENKINS_AGENT_NAME=agent-1
+      - JENKINS_SECRET=${JENKINS_SECRET}
     networks:
       - jenkins-net
 
