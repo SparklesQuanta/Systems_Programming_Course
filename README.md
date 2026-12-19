@@ -1,4 +1,4 @@
-#Repository for Laboratory Works
+##Репозиторій для лабораторних робіт
 
 ## Встановлення
 
