@@ -3,6 +3,7 @@ name: Build Packages
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
@@ -112,3 +113,28 @@ jobs:
         with:
           name: deb-package
           path: build/*.deb
+
+  release:
+    needs: [ build-rpm, build-deb ]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: packages
+          merge-multiple: true
+
+      - name: List packages
+        run: ls -l packages
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: count-files ${{ github.ref_name }}
+          body: |
+            Automatically built packages of count-files.
+            RPM: Fedora (noarch). DEB: Ubuntu (all).
+          files: packages/*
