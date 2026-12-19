@@ -1,0 +1,10 @@
+.env
+*.secret
+*.key
+*.jks
+*.p12
+*.pem
+certs/
+backups/
+*.tar.gz
+jenkins_home/
