@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    configure)
+        echo "count-files: installed to /usr/bin/count_files"
+        echo "count-files: configuration file is /etc/count-files.conf"
+        if [ -n "$2" ]; then
+            echo "count-files: upgraded from version $2"
+        fi
+        echo "$(date '+%Y-%m-%d %H:%M:%S') configured count-files (deb)" >> /var/log/count-files.log
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

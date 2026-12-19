@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    remove)
+        echo "count-files: removing package"
+        echo "$(date '+%Y-%m-%d %H:%M:%S') removed count-files (deb)" >> /var/log/count-files.log
+        ;;
+    upgrade)
+        echo "count-files: preparing upgrade to version $2"
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0
